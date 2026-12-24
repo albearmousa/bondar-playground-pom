@@ -33,3 +33,18 @@ for (const device of devices) {
     },
   );
 }
+
+test(
+  "clicking on the Light to be OFF, while Coffee Maker is ON",
+  {
+    tag: "@regression",
+  },
+  async ({ dashboard }) => {
+    const lightStatus = dashboard.deviceStatus("Light");
+    const coffeeMakerStatus = dashboard.deviceStatus("Coffee Maker");
+    await expect(lightStatus).toHaveText("ON");
+    await dashboard.toggleDevice("Light");
+    await expect(lightStatus).toHaveText("OFF");
+    await expect(coffeeMakerStatus).toHaveText("ON");
+  },
+);
