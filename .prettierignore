@@ -1,0 +1,7 @@
+node_modules/
+playwright-report/
+test-results/
+blob-report/
+package-lock.json
+PLAN.md
+notes.md
