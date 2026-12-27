@@ -3,6 +3,11 @@ import { ToastType } from "../pages/ToastrPage";
 import { createPerson } from "../test-data/person";
 
 test.describe("Dialog", { tag: "@regression" }, () => {
+  test("dialog opens after a 3 second delay", async ({ dialogPage }) => {
+    await dialogPage.openDialog("Open with delay 3 seconds");
+    await expect(dialogPage.dialog).toBeVisible();
+  });
+
   test("user can open and dismiss a dialog", async ({ dialogPage }) => {
     await dialogPage.openDialog("Open Dialog with component");
     await expect(dialogPage.dialog).toBeVisible();
